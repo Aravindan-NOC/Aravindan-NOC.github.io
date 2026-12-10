@@ -241,11 +241,90 @@ if (netCanvas) {
 }
 
 // Mouse-tracking Spotlight Glow on Cards
-document.querySelectorAll('.cap-card, .step-card, .exp-card, .case-card, .cred-card, .c-tile').forEach((card) => {
+document.querySelectorAll('.cap-card, .step-card, .exp-card, .case-card, .cred-card, .c-tile, .terminal-window').forEach((card) => {
     card.classList.add('spotlight-card');
     card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
         card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
         card.style.setProperty('--my', `${e.clientY - rect.top}px`);
     });
+});
+
+// Interactive NOC / SOC CLI Terminal
+const termOutput = document.getElementById('terminalOutput');
+const termForm = document.getElementById('terminalForm');
+const termInput = document.getElementById('terminalInput');
+
+const termCommands = {
+    help: 'Available commands: <span class="term-hl">whoami</span>, <span class="term-hl">show ip route</span>, <span class="term-hl">certs</span>, <span class="term-hl">contact</span>, <span class="term-hl">clear</span>',
+    whoami: 'V Aravindan | B.E. CSE (Cyber Security) 2024–2028 | CGPA: 8.14/10\nRoles: Junior Network Engineer (L1 NOC) & Junior Network Security Engineer (L1 SOC)\nInternships: Infogro Technology (CCNA Intern) & DLK Software Solutions',
+    'show ip route': 'O    10.10.20.0/24 [110/2] via 192.168.1.2, 00:14:22, GigabitEthernet0/0 (HQ-CORE)\nC    192.168.1.0/30 is directly connected, GigabitEthernet0/0\nS*   0.0.0.0/0 [1/0] via 203.0.113.1 (IPsec-VPN-Tunnel-AES256-SHA)',
+    certs: '• Fortinet: FCF & FCA (Certified Associate)\n• Huawei: HCIA - Networking Fundamentals\n• Cisco NetAcad: Networking Basics & Cyber Security\n• Cisco CCNA (200-301): In Progress (Target: 2027)',
+    contact: 'Phone: +91 8015856792 | Email: aravindanv27@gmail.com\nGitHub: github.com/Aravindan-NOC | Location: Chennai (Open to Relocation)'
+};
+
+const runTerminalCmd = (raw) => {
+    if (!termOutput) return;
+    const cmd = raw.trim().toLowerCase();
+    if (!cmd) return;
+    if (cmd === 'clear') {
+        termOutput.innerHTML = '';
+        return;
+    }
+    const line = document.createElement('div');
+    line.className = 'term-line';
+    line.innerHTML = `<span class="term-prompt">aravindan@noc:~$</span> ${raw.replace(/</g, '&lt;')}`;
+    termOutput.appendChild(line);
+
+    const out = document.createElement('div');
+    out.className = 'term-out';
+    out.innerHTML = termCommands[cmd] || `Command not found: ${raw.replace(/</g, '&lt;')}. Type <span class="term-hl">help</span>.`;
+    termOutput.appendChild(out);
+    termOutput.scrollTop = termOutput.scrollHeight;
+};
+
+document.querySelectorAll('.term-chip').forEach((chip) => {
+    chip.addEventListener('click', () => runTerminalCmd(chip.dataset.cmd || ''));
+});
+
+if (termForm && termInput) {
+    termForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        runTerminalCmd(termInput.value);
+        termInput.value = '';
+    });
+}
+
+// In-Page Resume Preview Modal
+const resumeModal = document.getElementById('resumeModal');
+const resumeModalFrame = document.getElementById('resumeModalFrame');
+const resumeModalTitle = document.getElementById('resumeModalTitle');
+const resumeModalDownload = document.getElementById('resumeModalDownload');
+const resumeModalClose = document.getElementById('resumeModalClose');
+const resumeModalBackdrop = document.getElementById('resumeModalBackdrop');
+
+const closeResumeModal = () => {
+    if (!resumeModal) return;
+    resumeModal.classList.remove('open');
+    resumeModal.setAttribute('aria-hidden', 'true');
+    if (resumeModalFrame) resumeModalFrame.src = 'about:blank';
+};
+
+document.querySelectorAll('.resume-preview-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+        const pdf = btn.dataset.pdf;
+        const title = btn.dataset.title || 'Resume Preview';
+        if (!resumeModal || !pdf) return;
+        if (resumeModalTitle) resumeModalTitle.textContent = title;
+        if (resumeModalDownload) resumeModalDownload.href = pdf;
+        if (resumeModalFrame) resumeModalFrame.src = pdf;
+        resumeModal.classList.add('open');
+        resumeModal.setAttribute('aria-hidden', 'false');
+    });
+});
+
+if (resumeModalClose) resumeModalClose.addEventListener('click', closeResumeModal);
+if (resumeModalBackdrop) resumeModalBackdrop.addEventListener('click', closeResumeModal);
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeResumeModal();
 });

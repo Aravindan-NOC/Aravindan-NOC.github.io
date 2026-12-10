@@ -45,7 +45,7 @@
 
     <main id="top">
         <!-- CINEMATIC HERO SECTION -->
-        <section class="hero">
+        <section class="hero hero-cinematic">
             <canvas id="netCanvas" class="hero-canvas" aria-hidden="true"></canvas>
             <div class="hero-mesh" aria-hidden="true"></div>
             <div class="container hero-layout">
@@ -56,7 +56,7 @@
                     </div>
 
                     <h1>
-                        Enterprise Network Engineering <span class="accent-gradient">&amp; Security Operations</span>
+                        Engineering Resilient <span class="accent-gradient">Networks &amp; Cyber Defense</span>
                     </h1>
 
                     <p class="hero-lead">
@@ -64,14 +64,14 @@
                     </p>
 
                     <div class="hero-cta">
-                        <a href="./assets/Network_Engineer_Resume_FINAL.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                            <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3v10m0 0l-3.5-3.5M10 13l3.5-3.5M4 16h12" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                            Network / NOC Resume (PDF)
-                        </a>
-                        <a href="./assets/Network_Security_Resume_FINAL.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
-                            <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3v10m0 0l-3.5-3.5M10 13l3.5-3.5M4 16h12" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                            Network Security Resume (PDF)
-                        </a>
+                        <button type="button" class="btn btn-primary resume-preview-btn" data-pdf="./assets/Network_Engineer_Resume_FINAL.pdf" data-title="Network Engineer / L1 NOC Resume">
+                            <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 4C5.5 4 2 10 2 10s3.5 6 8 6 8-6 8-6-3.5-6-8-6z"/><circle cx="10" cy="10" r="2.2"/></svg>
+                            Network / NOC Resume
+                        </button>
+                        <button type="button" class="btn btn-glass resume-preview-btn" data-pdf="./assets/Network_Security_Resume_FINAL.pdf" data-title="Network Security / L1 SOC Resume">
+                            <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 4C5.5 4 2 10 2 10s3.5 6 8 6 8-6 8-6-3.5-6-8-6z"/><circle cx="10" cy="10" r="2.2"/></svg>
+                            Network Security Resume
+                        </button>
                     </div>
 
                     <div class="contact-strip">
@@ -197,6 +197,36 @@
                         <span class="metric-value">CGPA 8.14 / 10</span>
                         <span class="metric-label">B.E. CSE (Cyber Security) · 2024–2028</span>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE NOC / SOC TERMINAL -->
+        <section class="section terminal-section" aria-label="Interactive CLI Terminal">
+            <div class="container">
+                <div class="terminal-window spotlight-card">
+                    <div class="terminal-bar">
+                        <div class="terminal-dots" aria-hidden="true">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <span class="terminal-title mono">aravindan@noc-sec-console:~</span>
+                        <div class="terminal-presets">
+                            <button type="button" class="term-chip mono" data-cmd="whoami">whoami</button>
+                            <button type="button" class="term-chip mono" data-cmd="show ip route">show ip route</button>
+                            <button type="button" class="term-chip mono" data-cmd="certs">certs</button>
+                            <button type="button" class="term-chip mono" data-cmd="clear">clear</button>
+                        </div>
+                    </div>
+                    <div class="terminal-body mono" id="terminalOutput">
+                        <div class="term-line"><span class="term-prompt">aravindan@noc:~$</span> welcome --profile</div>
+                        <div class="term-out">Loaded V Aravindan | Junior Network Engineer (L1 NOC) &amp; Network Security (L1 SOC). Click a command chip above or type <span class="term-hl">help</span> below.</div>
+                    </div>
+                    <form class="terminal-input-row mono" id="terminalForm">
+                        <span class="term-prompt">aravindan@noc:~$</span>
+                        <input type="text" id="terminalInput" class="terminal-input mono" placeholder="Type 'whoami', 'show ip route', 'certs', 'contact'..." autocomplete="off" aria-label="Terminal command input">
+                    </form>
                 </div>
             </div>
         </section>
@@ -604,6 +634,21 @@
     </footer>
 
     <button class="back-to-top mono" id="backToTop" type="button" aria-label="Scroll back to top">↑ Top</button>
+
+    <!-- RESUME PREVIEW MODAL -->
+    <div class="resume-modal" id="resumeModal" aria-hidden="true" role="dialog" aria-labelledby="resumeModalTitle">
+        <div class="resume-modal-backdrop" id="resumeModalBackdrop"></div>
+        <div class="resume-modal-dialog">
+            <div class="resume-modal-head">
+                <span class="mono" id="resumeModalTitle">Resume Preview</span>
+                <div class="resume-modal-actions">
+                    <a id="resumeModalDownload" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" download>Download PDF</a>
+                    <button type="button" class="modal-close mono" id="resumeModalClose" aria-label="Close preview">✕ Close</button>
+                </div>
+            </div>
+            <iframe id="resumeModalFrame" class="resume-modal-frame" title="Resume PDF Preview"></iframe>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
