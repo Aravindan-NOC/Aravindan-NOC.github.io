@@ -239,3 +239,13 @@ if (netCanvas) {
     resize();
     draw();
 }
+
+// Mouse-tracking Spotlight Glow on Cards
+document.querySelectorAll('.cap-card, .step-card, .exp-card, .case-card, .cred-card, .c-tile').forEach((card) => {
+    card.classList.add('spotlight-card');
+    card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+});

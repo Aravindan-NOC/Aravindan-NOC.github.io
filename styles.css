@@ -1283,6 +1283,94 @@ a:hover {
     box-shadow: 0 16px 36px rgba(2, 6, 23, 0.32);
 }
 
+/* ULTRA-POLISHED DARK GLASS & SPOTLIGHT GLOW */
+[data-theme="dark"] {
+    --bg: #050a14;
+    --bg-surface: #091121;
+    --card: rgba(15, 25, 45, 0.78);
+    --card-inner: rgba(9, 16, 30, 0.85);
+    --border: rgba(148, 163, 184, 0.14);
+    --border-strong: rgba(148, 163, 184, 0.26);
+}
+
+[data-theme="dark"] .cap-card,
+[data-theme="dark"] .step-card,
+[data-theme="dark"] .exp-card,
+[data-theme="dark"] .case-card,
+[data-theme="dark"] .cred-card,
+[data-theme="dark"] .metrics-card,
+[data-theme="dark"] .topology-card,
+[data-theme="dark"] .contact-panel {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.spotlight-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.spotlight-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(56, 189, 248, 0.12),
+        transparent 60%
+    );
+    z-index: 0;
+}
+
+.spotlight-card:hover::before {
+    opacity: 1;
+}
+
+.spotlight-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ANIMATED TOPOLOGY PACKET FLOW */
+@keyframes packetFlow {
+    from {
+        stroke-dashoffset: 24;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.topology-svg .link-line {
+    stroke-dasharray: 6 6;
+    animation: packetFlow 1.4s linear infinite;
+}
+
+.hero h1 {
+    letter-spacing: -0.03em;
+}
+
+.btn-primary {
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.5);
+}
+
+.btn-glass {
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-glass:hover {
+    transform: translateY(-2px);
+}
+
 /* RESPONSIVE */
 @media (max-width: 980px) {
     .hero-layout,
