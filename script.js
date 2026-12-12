@@ -340,14 +340,69 @@ document.querySelectorAll('.spotlight-card').forEach((card) => {
     });
 });
 
-// Scroll reveal
-const rev = document.querySelectorAll('.cmd-card, .cap-card, .exp-card, .case-card, .cred-card, .contact-panel, .terminal-window');
+// Scroll-Construct Motion System (staggered blur-to-crisp assembly + parallax)
+const heroOperator = document.querySelector('.operator-card');
+const heroRight = document.querySelector('.cmd-right-stack');
+if (heroOperator) heroOperator.classList.add('reveal', 'from-left');
+if (heroRight) heroRight.classList.add('reveal', 'from-right');
+
+// Tag stagger indices
+document.querySelectorAll('.cap-card').forEach((card, idx) => {
+    card.style.setProperty('--d', `${(idx % 3) * 90}ms`);
+    card.querySelectorAll('.tag-list li').forEach((li, liIdx) => {
+        li.style.setProperty('--ti', liIdx);
+    });
+});
+
+// Case spec stagger indices
+document.querySelectorAll('.case-card').forEach((card, idx) => {
+    card.style.setProperty('--d', `${idx * 120}ms`);
+    card.classList.add(idx % 2 === 0 ? 'from-left' : 'from-right');
+    card.querySelectorAll('.case-specs > div').forEach((row, rIdx) => {
+        row.style.setProperty('--si', rIdx);
+    });
+});
+
+// Direction-aware splits
+document.querySelector('.terminal-window')?.classList.add('from-left');
+document.querySelectorAll('.exp-card').forEach((el, idx) => {
+    el.classList.add('from-right');
+    el.style.setProperty('--d', `${idx * 110}ms`);
+});
+document.querySelectorAll('.cred-card').forEach((el, idx) => {
+    el.style.setProperty('--d', `${(idx % 4) * 75}ms`);
+});
+
+const revealNodes = document.querySelectorAll(
+    '.section-header, .cmd-card, .cap-card, .exp-card, .case-card, .cred-card, .contact-panel, .terminal-window'
+);
+
 if ('IntersectionObserver' in window) {
-    rev.forEach((el) => el.classList.add('reveal'));
+    revealNodes.forEach((el) => el.classList.add('reveal'));
     const io = new IntersectionObserver((entries, obs) => {
         entries.forEach((en) => {
-            if (en.isIntersecting) { en.target.classList.add('in-view'); obs.unobserve(en.target); }
+            if (en.isIntersecting) {
+                en.target.classList.add('in-view');
+                obs.unobserve(en.target);
+            }
         });
-    }, { threshold: 0.06 });
-    rev.forEach((el) => io.observe(el));
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+    revealNodes.forEach((el) => io.observe(el));
+
+    // Immediately reveal hero cards on load with slight staggered choreography
+    requestAnimationFrame(() => {
+        setTimeout(() => document.querySelectorAll('.command-hero .reveal').forEach((el) => el.classList.add('in-view')), 80);
+    });
+} else {
+    revealNodes.forEach((el) => el.classList.add('in-view'));
+}
+
+// Subtle hero depth parallax on scroll
+const commandHero = document.querySelector('.command-hero');
+if (commandHero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.addEventListener('scroll', () => {
+        const y = Math.min(window.scrollY, 600);
+        if (heroOperator) heroOperator.style.transform = y > 4 ? `translate3d(0, ${y * 0.04}px, 0)` : '';
+        if (heroRight) heroRight.style.transform = y > 4 ? `translate3d(0, ${y * 0.02}px, 0)` : '';
+    }, { passive: true });
 }

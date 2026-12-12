@@ -1194,13 +1194,95 @@ a:hover {
     background: #1e293b;
 }
 
-/* SCROLL REVEAL */
+/* SCROLL-CONSTRUCT MOTION SYSTEM */
 .reveal {
     opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    filter: blur(6px);
+    transform: translateY(28px) scale(0.975);
+    transition:
+        opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--d, 0ms);
+    will-change: opacity, transform, filter;
 }
-.reveal.in-view { opacity: 1; transform: translateY(0); }
+
+.reveal.from-left {
+    transform: translateX(-28px) scale(0.98);
+}
+
+.reveal.from-right {
+    transform: translateX(28px) scale(0.98);
+}
+
+.reveal.in-view {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Section header line draw */
+.section-header {
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.section-header::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(90deg, rgba(96, 165, 250, 0.55), rgba(16, 185, 129, 0.35), transparent 85%);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+}
+
+.section-header.in-view::after {
+    transform: scaleX(1);
+}
+
+/* Skill tags cascade smoothly when card enters view */
+.cap-card .tag-list li {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--ti, 0) * 35ms + 120ms);
+}
+
+.cap-card.in-view .tag-list li {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Case spec rows assemble inside project cards */
+.case-card .case-specs > div {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--si, 0) * 85ms + 180ms);
+}
+
+.case-card.in-view .case-specs > div {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .cap-card .tag-list li,
+    .case-card .case-specs > div {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+        transition: none !important;
+    }
+    .section-header::after {
+        transform: scaleX(1) !important;
+    }
+}
 
 /* RESPONSIVE */
 @media (max-width: 1040px) {
