@@ -103,15 +103,15 @@ if (globeCanvas) {
             gctx.beginPath(); gctx.moveTo(0, gy); gctx.lineTo(gw, gy); gctx.stroke();
         }
 
-        // Amber continent dots
+        // Refined slate-blue continent dots
         for (const d of landDots) {
             gctx.beginPath();
             gctx.arc(d.x * gw, d.y * gh, d.s, 0, Math.PI * 2);
-            gctx.fillStyle = `rgba(245, 158, 11, ${d.a})`;
+            gctx.fillStyle = `rgba(96, 165, 250, ${d.a * 0.72})`;
             gctx.fill();
         }
 
-        // Animated arcs & moving packets
+        // Animated arcs & moving packets (enterprise blue + emerald)
         routes.forEach(([i, j], idx) => {
             const a = hubs[i];
             const b = hubs[j];
@@ -123,8 +123,8 @@ if (globeCanvas) {
             gctx.beginPath();
             gctx.moveTo(ax, ay);
             gctx.quadraticCurveTo(mx, my, bx, by);
-            gctx.strokeStyle = idx % 2 === 0 ? 'rgba(56, 189, 248, 0.45)' : 'rgba(251, 146, 60, 0.42)';
-            gctx.lineWidth = 1.2;
+            gctx.strokeStyle = idx % 2 === 0 ? 'rgba(96, 165, 250, 0.42)' : 'rgba(52, 211, 153, 0.35)';
+            gctx.lineWidth = 1.15;
             gctx.stroke();
 
             // Moving packet dot along quadratic curve
@@ -133,8 +133,8 @@ if (globeCanvas) {
             const px = inv * inv * ax + 2 * inv * t * mx + t * t * bx;
             const py = inv * inv * ay + 2 * inv * t * my + t * t * by;
             gctx.beginPath();
-            gctx.arc(px, py, 2.8, 0, Math.PI * 2);
-            gctx.fillStyle = idx % 2 === 0 ? '#7dd3fc' : '#fdba74';
+            gctx.arc(px, py, 2.6, 0, Math.PI * 2);
+            gctx.fillStyle = idx % 2 === 0 ? '#93c5fd' : '#6ee7b7';
             gctx.fill();
         });
 
@@ -145,17 +145,17 @@ if (globeCanvas) {
                 const r = 7 + Math.sin(tick * 5) * 3;
                 gctx.beginPath();
                 gctx.arc(hx, hy, r, 0, Math.PI * 2);
-                gctx.strokeStyle = 'rgba(251, 146, 60, 0.7)';
-                gctx.lineWidth = 1.5;
+                gctx.strokeStyle = 'rgba(52, 211, 153, 0.72)';
+                gctx.lineWidth = 1.4;
                 gctx.stroke();
             }
             gctx.beginPath();
-            gctx.arc(hx, hy, h.primary ? 4.2 : 3, 0, Math.PI * 2);
-            gctx.fillStyle = h.primary ? '#fb923c' : '#38bdf8';
+            gctx.arc(hx, hy, h.primary ? 4.2 : 2.8, 0, Math.PI * 2);
+            gctx.fillStyle = h.primary ? '#34d399' : '#60a5fa';
             gctx.fill();
 
             gctx.font = '600 9px "JetBrains Mono", monospace';
-            gctx.fillStyle = h.primary ? '#fde68a' : '#cbd5e1';
+            gctx.fillStyle = h.primary ? '#a7f3d0' : '#cbd5e1';
             gctx.fillText(h.name, hx + 7, hy + 3);
         });
 
